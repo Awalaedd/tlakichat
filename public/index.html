@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تلاقي — التقِ بشخص جديد الآن</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div id="landing">
+  <div class="nav">
+    <div class="logo display"><span class="dot"></span>تلاقي</div>
+    <div class="nav-note" id="navUser"></div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">+18 فقط · محادثات عشوائية مباشرة</div>
+      <h1 class="display">التقِ بـ<span>شخص جديد</span><br>الآن، بلا مواعيد.</h1>
+      <p class="lede">تلاقي يوصلك بشخص عشوائي حقيقي متصل الآن. تحدث، وإذا ما كانت الكيمياء موجودة، اضغط "التالي" وجرّب حظك مع شخص آخر.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" id="startBtn">ابدأ المحادثة</button>
+      </div>
+      <div class="hint">التسجيل مطلوب، وعمرك لازم يكون 18 سنة فما فوق.</div>
+    </div>
+    <div class="orb-stage" aria-hidden="true">
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="spark-line"><svg viewBox="0 0 300 300"><path class="spark-path" d="M 90 100 Q 150 150 210 200"/></svg></div>
+    </div>
+  </div>
+
+  <div class="trust-row">
+    <div><b>1 : 1</b>محادثات فردية فقط</div>
+    <div><b>⏭</b>غيّر شريكك بضغطة زر</div>
+    <div><b>🛡</b>إبلاغ وحظر فوري</div>
+    <div><b>🔒</b>اتصال مشفّر (HTTPS/WSS)</div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authOverlay" style="display:none;">
+  <div class="modal">
+    <div class="tabs">
+      <button class="tab active" id="tabLogin">تسجيل الدخول</button>
+      <button class="tab" id="tabRegister">حساب جديد</button>
+    </div>
+
+    <form id="loginForm">
+      <h2 class="display">مرحبًا بعودتك</h2>
+      <input type="text" id="loginUsername" placeholder="اسم المستخدم" autocomplete="username" required>
+      <input type="password" id="loginPassword" placeholder="كلمة السر" autocomplete="current-password" required>
+      <div class="form-error" id="loginError"></div>
+      <button type="submit" class="btn btn-primary full">دخول</button>
+    </form>
+
+    <form id="registerForm" style="display:none;">
+      <h2 class="display">أنشئ حسابك</h2>
+      <input type="text" id="regUsername" placeholder="اسم المستخدم (3-20 حرف)" required>
+      <input type="password" id="regPassword" placeholder="كلمة السر (8 خانات على الأقل)" required>
+      <label class="check-row">
+        <input type="checkbox" id="regAge"> أؤكد أن عمري 18 سنة فما فوق.
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="regRules"> أوافق على التعامل باحترام، وأعلم أنه يمكن الإبلاغ عني ووقف حسابي عند إساءة السلوك.
+      </label>
+      <div class="form-error" id="registerError"></div>
+      <button type="submit" class="btn btn-primary full">إنشاء الحساب والبدء</button>
+    </form>
+
+    <button class="modal-cancel" id="cancelAuth">إلغاء</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="app-bar">
+    <div class="status-pill"><span class="status-dot searching" id="statusDot"></span><span id="statusText">جاري البحث عن شريك…</span></div>
+    <div class="bar-actions">
+      <button class="icon-btn" id="reportBtn" style="display:none;">إبلاغ</button>
+      <button class="icon-btn" id="blockBtn" style="display:none;">حظر</button>
+      <button class="icon-btn danger" id="endBtn">إنهاء</button>
+    </div>
+  </div>
+
+  <div class="search-box" id="searchBox">
+    <div class="orb-stage" aria-hidden="true">
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="spark-line"><svg viewBox="0 0 300 300"><path class="spark-path" d="M 90 100 Q 150 150 210 200"/></svg></div>
+    </div>
+    <h3 id="searchTitle">نبحث لك عن شخص مناسب…</h3>
+    <p>راح نربطك بأول شخص متاح ومناسب.</p>
+  </div>
+
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="avatar-mini" id="strangerAvatar">?</div>
+      <div>
+        <div class="stranger-name" id="strangerName">غريب</div>
+        <div class="stranger-meta">متصل الآن</div>
+      </div>
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="composer">
+      <input type="text" id="msgInput" placeholder="اكتب رسالتك…" maxlength="500">
+      <button id="sendBtn">➤</button>
+    </div>
+  </div>
+
+  <div class="safety-note">🛡 <b>تذكير أمان:</b> لا تشارك رقم هاتفك أو عنوانك. أبلغ فورًا عن أي سلوك غير لائق — الحساب يُوقف تلقائيًا بعد عدة بلاغات.</div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
